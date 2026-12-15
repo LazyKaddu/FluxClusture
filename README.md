@@ -49,7 +49,7 @@ The system divides network responsibilities between a signaling/control plane an
 - The denoised `ImageData` is stored in the frame cache (`completedFramesMap`) and displayed in the live viewport.
 - At render completion, all denoised frames are encoded into a high-bitrate MP4 video using `mp4-muxer` and WebCodecs, or exported as individual PNG frames.
 
-## Fault Tolerance & Straggler Mitigation
+## Fault Tolerance & Straggler Mitigation 
 
 - **Stateless Orchestration**: Because the Master stores the entire render queue and active worker list in Redis, the Node.js server can crash and restart without losing a single pixel of progress.
 - **Dynamic Time-To-Live (TTL)**: The Master continuously calculates a moving average of tile completion times. If a Worker’s browser is throttled by the OS and exceeds the dynamic TTL (average time multiplied by 3), the Master flags the Worker as "throttled" and pushes the tile back onto the Redis queue for another node.
